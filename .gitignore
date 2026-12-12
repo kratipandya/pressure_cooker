@@ -1,0 +1,30 @@
+# --- Private: never commit ---
+data/*
+!data/README.md
+.env
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+*.db
+*.sqlite
+*.xlsx
+*.pdf
+*.epub
+
+# --- Python ---
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# --- Frontend ---
+node_modules/
+frontend/dist/
+
+# --- Runtime + OS ---
+.run/
+*.log
+.DS_Store

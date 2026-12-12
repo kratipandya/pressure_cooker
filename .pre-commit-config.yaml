@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      # Second line of defence: catches private files even if added with `git add -f`.
+      - id: block-private-files
+        name: block private files (data/, .env, CLAUDE.md, books, trackers, DBs)
+        language: fail
+        entry: "Private file staged. Unstage it with: git restore --staged <file>"
+        files: '(^data/(?!README\.md$)|(^|/)\.env$|(^|/)CLAUDE(\.local)?\.md$|\.(xlsx|pdf|epub|db|sqlite)$)'
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1000, --enforce-all]
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
