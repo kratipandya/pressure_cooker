@@ -1,8 +1,19 @@
-.PHONY: setup test lint format
+.PHONY: setup start stop check test lint format
 
-setup:  ## Install dependencies and switch on the git hooks
+setup:  ## Install dependencies, switch on the git hooks, create .env
 	uv sync
+	npm --prefix frontend install
 	uv run pre-commit install
+	@test -f .env || cp .env.example .env
+
+start:  ## Start Ollama, the API and the frontend
+	@scripts/start.sh
+
+stop:  ## Stop whatever `make start` started
+	@scripts/stop.sh
+
+check:  ## Check tools, models and data folders
+	@scripts/check_env.sh
 
 test:  ## Run the tests
 	uv run pytest
@@ -11,7 +22,9 @@ lint:  ## Check style, formatting and types (changes nothing)
 	uv run ruff check .
 	uv run ruff format --check .
 	uv run mypy
+	npm --prefix frontend run lint
+	npm --prefix frontend run typecheck
 
-format:  ## Fix style and formatting
+format:  ## Fix Python style and formatting
 	uv run ruff check --fix .
 	uv run ruff format .
