@@ -1,0 +1,22 @@
+"""App settings, read from environment variables and the .env file."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=PROJECT_ROOT / ".env", extra="ignore")
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    chat_model: str = "qwen3.5:9b"
+    embed_model: str = "nomic-embed-text"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Load settings once and reuse them."""
+    return Settings()
