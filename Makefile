@@ -1,4 +1,4 @@
-.PHONY: setup start stop check test lint format
+.PHONY: setup start stop check migrate test lint format
 
 setup:  ## Install dependencies, switch on the git hooks, create .env
 	uv sync
@@ -14,6 +14,9 @@ stop:  ## Stop whatever `make start` started
 
 check:  ## Check tools, models and data folders
 	@scripts/check_env.sh
+
+migrate:  ## Bring the database up to the latest version
+	uv run alembic upgrade head
 
 test:  ## Run the tests
 	uv run pytest

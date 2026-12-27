@@ -19,6 +19,13 @@ for port in "$API_PORT" "$FRONTEND_PORT"; do
   fi
 done
 mkdir -p "$RUN_DIR"
+
+if ! .venv/bin/alembic upgrade head >"$RUN_DIR/migrate.log" 2>&1; then
+  echo "Couldn't update the database, see $RUN_DIR/migrate.log"
+  exit 1
+fi
+echo "✓ Database"
+
 trap 'echo "Startup failed, see $RUN_DIR/*.log"; scripts/stop.sh' ERR
 trap 'scripts/stop.sh; exit 130' INT TERM
 

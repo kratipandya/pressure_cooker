@@ -6,9 +6,11 @@ requires-python = ">=3.12,<3.13"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.0",
     "httpx>=0.29.0",
     "pydantic-settings>=2.16.4",
+    "sqlmodel>=0.0.53",
     "uvicorn>=0.56.0",
 ]
 
@@ -21,6 +23,10 @@ packages = ["src/pressure_cooker"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "LICENSE"]
+
+[tool.alembic]
+script_location = "%(here)s/src/pressure_cooker/db/migrations"
+file_template = "%%(year)d%%(month).2d%%(day).2d_%%(slug)s"
 
 [tool.ruff]
 line-length = 100
