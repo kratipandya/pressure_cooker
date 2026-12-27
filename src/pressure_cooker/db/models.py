@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from sqlalchemy import CheckConstraint
+from sqlalchemy import CheckConstraint, false
 from sqlmodel import Field, SQLModel
 
 # Predictable constraint names, so later migrations can refer to them.
@@ -29,7 +29,10 @@ def _nutrition_not_negative() -> list[CheckConstraint]:
 
 
 class DailyLog(Nutrition, table=True):
-    """One day's totals as recorded. They may differ from the sum of that day's meals."""
+    """One day. If kcal is set, the totals were recorded and are used as they are.
+
+    Otherwise the day's totals are the sum of its meals (see tracker.py).
+    """
 
     __tablename__ = "daily_log"
     __table_args__ = (*_nutrition_not_negative(),)
@@ -37,7 +40,9 @@ class DailyLog(Nutrition, table=True):
     id: int | None = Field(default=None, primary_key=True)
     date: dt.date = Field(unique=True)
     raw_notes: str | None = None
-    source_file: str | None = None  # None = entered in the app
+    # Closed = everything eaten that day has been logged.
+    closed: bool = Field(default=False, sa_column_kwargs={"server_default": false()})
+    source_file: str | None = None  # None = entered or edited in the app
 
 
 class MealLog(Nutrition, table=True):
@@ -51,7 +56,7 @@ class MealLog(Nutrition, table=True):
     eaten_at: dt.time | None = None  # imported meals have no time
     meal_type: str
     raw_text: str
-    source_file: str | None = None  # None = entered in the app
+    source_file: str | None = None  # None = entered or edited in the app
 
 
 class WeightEntry(SQLModel, table=True):

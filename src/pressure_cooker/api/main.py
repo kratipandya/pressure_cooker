@@ -2,7 +2,8 @@
 
 from fastapi import FastAPI
 
-from pressure_cooker.api.routers import health
+from pressure_cooker.api.routers import health, tracker
 
 app = FastAPI(title="pressure_cooker")
 app.include_router(health.router, prefix="/api")
+app.include_router(tracker.router, prefix="/api")
