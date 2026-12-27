@@ -11,6 +11,7 @@ dependencies = [
     "httpx>=0.29.0",
     "openpyxl>=3.1.5",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
     "sqlmodel>=0.0.53",
     "uvicorn>=0.56.0",
 ]
@@ -52,4 +53,5 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
     "types-openpyxl>=3.1.5.20261227",
+    "types-pyyaml>=6.0.12.20261226",
 ]
