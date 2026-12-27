@@ -118,6 +118,7 @@ def read_tracker(path: Path) -> TrackerData:
                         protein_g=row.number(2, "Protein"),
                         fibre_g=row.number(3, "Fibre"),
                         raw_notes=row.text(4) or None,
+                        closed=True,
                         source_file=path.name,
                     )
                 )
