@@ -1,10 +1,12 @@
 .PHONY: setup start stop check migrate import test lint format
 
-setup:  ## Install dependencies, switch on the git hooks, create .env
+setup:  ## Install dependencies, switch on the git hooks, create config files
 	uv sync
 	npm --prefix frontend install
 	uv run pre-commit install
 	@test -f .env || cp .env.example .env
+	@mkdir -p data/profile
+	@test -f data/profile/custom_foods.yaml || cp config/custom_foods.example.yaml data/profile/custom_foods.yaml
 
 start:  ## Start Ollama, the API and the frontend
 	@scripts/start.sh

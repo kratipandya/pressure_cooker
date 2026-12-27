@@ -1,0 +1,14 @@
+# Your own foods. `make setup` copies this to data/profile/custom_foods.yaml (private).
+# These win over the online databases.
+#
+# - Give values per_100g or per_serving (with the serving's weight in grams), as on the pack.
+# - Leave a value out, or write null, if you don't know it. Don't write 0.
+# - household_units: what one of each weighs in grams.
+
+- name: Example wholegrain bread
+  per_100g: {kcal: 240, protein_g: 9, carbs_g: 40, fat_g: 3, fibre_g: 8}
+  household_units: {slice: 45}
+
+- name: Example yoghurt drink
+  per_serving: {grams: 250, kcal: 150, protein_g: 8, carbs_g: null, fat_g: null, fibre_g: 0}
+  household_units: {cup: 245}
