@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +18,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://127.0.0.1:11434"
     chat_model: str = "qwen3.5:9b"
     embed_model: str = "nomic-embed-text"
+    usda_api_key: SecretStr = SecretStr("")  # SecretStr: never printed or logged
 
 
 @lru_cache

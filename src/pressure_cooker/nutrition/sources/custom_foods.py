@@ -69,7 +69,7 @@ def load_custom_foods(path: Path) -> list[Food]:
     return foods
 
 
-def _words(text: str) -> set[str]:
+def words(text: str) -> set[str]:
     """Lowercase words without accents: "Bio Müsli" -> {"bio", "musli"}."""
     plain = unicodedata.normalize("NFKD", text.casefold())
     plain = "".join(c for c in plain if not unicodedata.combining(c))
@@ -81,9 +81,9 @@ def search(foods: list[Food], query: str) -> list[Food]:
 
     More than one result means the query is ambiguous, and the caller should ask.
     """
-    wanted = _words(query)
+    wanted = words(query)
     if not wanted:
         return []
-    matches = [food for food in foods if wanted <= _words(food.name)]
-    exact = [food for food in matches if wanted == _words(food.name)]
+    matches = [food for food in foods if wanted <= words(food.name)]
+    exact = [food for food in matches if wanted == words(food.name)]
     return exact or matches

@@ -14,6 +14,7 @@ Unit = Annotated[str, AfterValidator(normalise_unit)]
 class Food(BaseModel):
     name: str
     source: Literal["custom", "off", "usda"]
+    source_id: str | None = None  # barcode or USDA id
     per_100g: Nutrition  # None = unknown, which is not zero
     unit_grams: dict[Unit, PositiveGrams] = {}  # {"slice": 40} = one slice weighs 40 g
 
