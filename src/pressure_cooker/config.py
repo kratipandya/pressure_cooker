@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=PROJECT_ROOT / ".env", extra="ignore")
 
     database_path: Path = PROJECT_ROOT / "data" / "db" / "pressure_cooker.db"
+    tracker_dir: Path = PROJECT_ROOT / "data" / "raw" / "tracker"
     ollama_base_url: str = "http://127.0.0.1:11434"
     chat_model: str = "qwen3.5:9b"
     embed_model: str = "nomic-embed-text"

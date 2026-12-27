@@ -1,4 +1,4 @@
-.PHONY: setup start stop check migrate test lint format
+.PHONY: setup start stop check migrate import test lint format
 
 setup:  ## Install dependencies, switch on the git hooks, create .env
 	uv sync
@@ -17,6 +17,9 @@ check:  ## Check tools, models and data folders
 
 migrate:  ## Bring the database up to the latest version
 	uv run alembic upgrade head
+
+import: migrate  ## Load the Excel trackers into the database (safe to re-run)
+	@uv run python -m pressure_cooker.ingestion.tracker_import
 
 test:  ## Run the tests
 	uv run pytest
