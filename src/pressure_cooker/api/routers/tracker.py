@@ -10,6 +10,7 @@ from sqlmodel import Session, col, select
 from pressure_cooker import tracker
 from pressure_cooker.db.models import MealLog, WeightEntry
 from pressure_cooker.db.session import get_session
+from pressure_cooker.nutrition.calculator import NUTRIENTS
 
 router = APIRouter(tags=["tracker"])
 
@@ -108,7 +109,7 @@ def record_totals(date: dt.date, totals: TotalsIn, session: SessionDep) -> track
 def clear_totals(date: dt.date, session: SessionDep) -> tracker.DayView:
     """Forget the recorded totals and use the sum of the meals."""
     day = tracker.edit_day(session, date)
-    for name in tracker.NUTRIENTS:
+    for name in NUTRIENTS:
         setattr(day, name, None)
     session.commit()
     return tracker.get_day(session, date)

@@ -10,15 +10,13 @@ A day's totals come from one of two places:
 
 import datetime as dt
 from collections import defaultdict
-from collections.abc import Iterable
 from typing import Literal
 
 from pydantic import BaseModel
 from sqlmodel import Session, col, select
 
 from pressure_cooker.db.models import DailyLog, MealLog, Nutrition
-
-NUTRIENTS = tuple(Nutrition.model_fields)
+from pressure_cooker.nutrition.calculator import NUTRIENTS, add_up
 
 
 class DaySummary(BaseModel):
@@ -35,31 +33,26 @@ class DayView(DaySummary):
     meals: list[MealLog]
 
 
-def sum_meals(meals: Iterable[MealLog]) -> Nutrition:
-    """Add up the known values. A nutrient nobody recorded stays None, not zero."""
-    totals = Nutrition()
-    for name in NUTRIENTS:
-        known = [value for meal in meals if (value := getattr(meal, name)) is not None]
-        setattr(totals, name, round(sum(known), 1) if known else None)
-    return totals
-
-
 def _summarise(date: dt.date, day: DailyLog | None, meals: list[MealLog]) -> DaySummary:
-    recorded = day is not None and day.kcal is not None
-    totals = (
-        Nutrition(**{name: getattr(day, name) for name in NUTRIENTS})
-        if recorded
-        else sum_meals(meals)
-    )
+    if day is not None and day.kcal is not None:
+        recorded = True
+        values = {name: getattr(day, name) for name in NUTRIENTS}
+        incomplete = []
+    else:
+        recorded = False
+        total = add_up(meals)
+        values = {
+            name: None if value is None else round(value, 1)
+            for name, value in total.totals.model_dump().items()
+        }
+        incomplete = total.incomplete
     return DaySummary(
         date=date,
         closed=day.closed if day else False,
         notes=day.raw_notes if day else None,
-        totals=totals,
+        totals=Nutrition(**values),
         totals_from="recorded" if recorded else "meals",
-        incomplete=[]
-        if recorded
-        else [name for name in NUTRIENTS if any(getattr(meal, name) is None for meal in meals)],
+        incomplete=incomplete,
     )
 
 
