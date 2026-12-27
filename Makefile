@@ -6,6 +6,7 @@ setup:  ## Install dependencies, switch on the git hooks, create config files
 	uv run pre-commit install
 	@test -f .env || cp .env.example .env
 	@mkdir -p data/profile
+	@test -f data/profile/profile.yaml || cp config/profile.example.yaml data/profile/profile.yaml
 	@test -f data/profile/custom_foods.yaml || cp config/custom_foods.example.yaml data/profile/custom_foods.yaml
 
 start:  ## Start Ollama, the API and the frontend

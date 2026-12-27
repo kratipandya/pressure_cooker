@@ -1,0 +1,53 @@
+# Your diet profile. `make setup` copies this to data/profile/profile.yaml (private).
+# All values here are placeholders: change them in your copy.
+
+person:
+  name: Example
+  sex: female                  # female or male, for the Mifflin-St Jeor formula
+  birth_year: 1990
+  height_cm: 170
+  weight_kg: 75                # starting weight; later weights are logged in the app
+  activity_level: light        # sedentary, sedentary_light, light, moderate or active
+  long_term_goal_kg: [65, 70]  # targets switch to keeping your weight once you get here
+
+targets:                       # daily ranges; kcal and carbs move with your weight
+  kcal: [1700, 1800]           # only the width of these two ranges is used
+  carbs_g: [170, 200]
+  protein_g: [80, 100]
+  fat_g: [55, 65]
+  fibre_g: [25, 35]
+  recalc_every_kg: 2           # recalculate after each 2 kg change
+  weekly_loss_kg: 0.5          # planned pace
+
+safety:
+  min_kcal: 1200               # targets never go below this
+  max_weekly_loss_kg: 0.75
+
+# --- Used by later features
+
+hard_rules: []                 # recipes that break one are never shown, e.g. vegetarian
+
+allergies: []
+# - ingredient: example ingredient
+#   also_matches: [other names for it]
+#   handling: substitute
+
+soft_preferences: []           # small boosts, e.g. high_fibre
+
+favourite_cuisines: []
+protein_staples: []
+
+patterns: {}
+
+cooking:
+  default_oil: olive oil, small amount
+  equipment: []
+  measuring: household_units
+
+ux:
+  numeric_calorie_feedback: on_request_only
+  tone: warm
+  day_closes_when: last meal confirmed
+
+shopping:
+  shops: []
