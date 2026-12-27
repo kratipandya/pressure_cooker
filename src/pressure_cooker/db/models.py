@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from sqlalchemy import CheckConstraint, false
+from sqlalchemy import JSON, CheckConstraint, Column, UniqueConstraint, false
 from sqlmodel import Field, SQLModel
 
 # Predictable constraint names, so later migrations can refer to them.
@@ -68,3 +68,31 @@ class WeightEntry(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     date: dt.date = Field(unique=True)
     kg: float
+
+
+class FoodItem(Nutrition, table=True):
+    """A food saved from an online database, so it's only fetched once. Values per 100 g."""
+
+    __tablename__ = "food_item"
+    __table_args__ = (UniqueConstraint("source", "source_id"), *_nutrition_not_negative())
+
+    id: int | None = Field(default=None, primary_key=True)
+    source: str
+    source_id: str
+    name: str
+    unit_grams: dict[str, float] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
+
+
+class FoodSearch(SQLModel, table=True):
+    """What an online search returned, in order."""
+
+    __tablename__ = "food_search"
+    __table_args__ = (UniqueConstraint("source", "query"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    source: str
+    query: str
+    fetched_on: dt.date
+    food_ids: list[int] = Field(sa_column=Column(JSON, nullable=False))
